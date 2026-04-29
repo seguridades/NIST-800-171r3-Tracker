@@ -1,7 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { useProjectStore } from '../stores/project'
-import { ArrowRightIcon, ArrowDownTrayIcon, DocumentTextIcon } from '@heroicons/vue/24/outline'
+import { ArrowRightIcon, ArrowDownTrayIcon, DocumentTextIcon, ShieldCheckIcon, LockClosedIcon } from '@heroicons/vue/24/outline'
 
 const router = useRouter()
 const projectStore = useProjectStore()
@@ -106,6 +106,21 @@ async function handleImport(event) {
         <a href="https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home" target="_blank" class="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-2">
           Catálogo CPRT (JSON)
         </a>
+      </div>
+    </div>
+
+    <!-- Privacy Banner -->
+    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-xl border border-blue-100 dark:border-blue-800 flex flex-col md:flex-row gap-4 items-start md:items-center mt-12">
+      <div class="p-3 bg-blue-100 dark:bg-blue-800 rounded-full flex-shrink-0">
+        <ShieldCheckIcon class="w-8 h-8 text-blue-600 dark:text-blue-300" />
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+          Privacidad y Seguridad Offline <LockClosedIcon class="w-4 h-4 text-gray-500" />
+        </h2>
+        <p class="text-gray-700 dark:text-gray-300 text-sm mt-1">
+          <strong>Tus datos nunca salen de tu navegador.</strong> Esta herramienta opera 100% de manera local. Ningún servidor externo recibe o procesa la información de tu auditoría. Además, los datos almacenados localmente pueden protegerse mediante <strong>Cifrado AES-GCM</strong>.
+        </p>
       </div>
     </div>
     

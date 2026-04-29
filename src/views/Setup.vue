@@ -1,10 +1,14 @@
 <script setup>
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useProjectStore } from '../stores/project'
-import { CheckIcon, BuildingOfficeIcon, UserIcon } from '@heroicons/vue/24/outline'
+import { CheckIcon, BuildingOfficeIcon, UserIcon, ShieldCheckIcon, ExclamationTriangleIcon } from '@heroicons/vue/24/outline'
 
 const router = useRouter()
 const projectStore = useProjectStore()
+
+const password = ref('')
+const passwordConfirm = ref('')
 
 function saveAndContinue() {
   // Basica validacion
@@ -12,6 +16,16 @@ function saveAndContinue() {
     alert("El Nombre de la Organización y el Alcance del Sistema son obligatorios.")
     return
   }
+
+  if (password.value !== passwordConfirm.value) {
+    alert("Las contraseñas no coinciden.")
+    return
+  }
+
+  if (password.value) {
+    projectStore.setEncryption(password.value)
+  }
+
   projectStore.forceSave()
   router.push('/familias')
 }
@@ -25,6 +39,8 @@ function saveAndContinue() {
     </div>
 
     <form @submit.prevent="saveAndContinue" class="space-y-8">
+      <!-- Hidden username field for accessibility/password managers -->
+      <input type="text" name="username" autocomplete="username" value="auditor" class="hidden" aria-hidden="true" />
       
       <!-- Organización -->
       <div class="bg-white dark:bg-gray-800 shadow-sm rounded-xl border border-gray-200 dark:border-gray-700 p-6">
@@ -81,6 +97,38 @@ function saveAndContinue() {
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Notas Adicionales</label>
             <textarea v-model="projectStore.project.notes" rows="2" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encryption Settings -->
+      <div class="bg-blue-50 dark:bg-blue-900/10 shadow-sm rounded-xl border border-blue-200 dark:border-blue-800 p-6">
+        <h2 class="text-xl font-semibold mb-2 flex items-center gap-2 text-blue-900 dark:text-blue-100">
+          <ShieldCheckIcon class="w-6 h-6 text-blue-500" />
+          Seguridad y Privacidad
+        </h2>
+        <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
+          Opcional: Define una contraseña para cifrar tus datos localmente (AES-GCM). Nadie podrá acceder a ellos si alguien obtiene acceso físico a esta computadora.
+        </p>
+
+        <div class="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg mb-4 flex gap-3 text-yellow-800 dark:text-yellow-200 text-sm">
+          <ExclamationTriangleIcon class="w-5 h-5 flex-shrink-0" />
+          <div>
+            <strong>¡Atención!</strong> Como la aplicación es 100% local, no hay opción de "Recuperar Contraseña". Si la olvidas, perderás todo el avance de tu auditoría irrecuperablemente.
+          </div>
+        </div>
+
+        <!-- Hidden username field for accessibility/password managers -->
+        <input type="text" name="username" autocomplete="username" value="auditor" class="hidden" aria-hidden="true" />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contraseña de Cifrado (Opcional)</label>
+            <input v-model="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres..." class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirmar Contraseña</label>
+            <input v-model="passwordConfirm" type="password" autocomplete="new-password" class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" />
           </div>
         </div>
       </div>

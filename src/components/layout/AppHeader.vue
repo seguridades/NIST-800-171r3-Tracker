@@ -36,9 +36,19 @@ function handleExport() {
 
       <div class="flex items-center space-x-4">
         
-        <button v-if="projectStore.isLoaded && projectStore.project.orgName" @click="uiStore.toggleSearch" class="p-2 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-          <MagnifyingGlassIcon class="w-5 h-5" />
-        </button>
+
+        <div v-if="projectStore.isLoaded && projectStore.project.orgName" class="hidden md:flex items-center gap-4 flex-grow max-w-md mx-8">
+          <button 
+            @click="uiStore.toggleSearch()"
+            class="w-full flex items-center justify-between px-3 py-1.5 bg-gray-100 dark:bg-gray-800 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 text-sm transition"
+          >
+            <div class="flex items-center gap-2">
+              <MagnifyingGlassIcon class="w-4 h-4" />
+              <span>Buscar control...</span>
+            </div>
+            <kbd class="hidden sm:block px-1.5 py-0.5 bg-white dark:bg-gray-900 border dark:border-gray-700 rounded text-[10px] font-bold shadow-sm">⌘K</kbd>
+          </button>
+        </div>
 
         <button @click="toggleTheme" class="p-2 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition">
           <MoonIcon v-if="prefsStore.theme === 'light'" class="w-5 h-5" />

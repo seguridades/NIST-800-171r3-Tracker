@@ -2,25 +2,24 @@ import { defineStore } from 'pinia';
 
 export const useUIStore = defineStore('ui', {
   state: () => ({
+    isDarkMode: false,
+    isSidebarOpen: true,
+    isSearchOpen: false,
+    saveStatus: 'idle', // idle, saving, saved, error
     searchQuery: '',
-    isGlobalSearchOpen: false,
     activeFilters: [], // array of status codes
-    saveStatus: 'saved', // 'saved', 'saving', 'error'
   }),
   
   actions: {
+    toggleSearch() {
+      this.isSearchOpen = !this.isSearchOpen;
+      if (!this.isSearchOpen) this.searchQuery = '';
+    },
+    setSearch(val) {
+      this.isSearchOpen = val;
+    },
     setSaveStatus(status) {
       this.saveStatus = status;
-    },
-    toggleSearch() {
-      this.isGlobalSearchOpen = !this.isGlobalSearchOpen;
-      if (this.isGlobalSearchOpen) {
-        setTimeout(() => {
-          document.getElementById('global-search-input')?.focus();
-        }, 100);
-      } else {
-        this.searchQuery = '';
-      }
     },
     toggleFilter(status) {
       const idx = this.activeFilters.indexOf(status);
