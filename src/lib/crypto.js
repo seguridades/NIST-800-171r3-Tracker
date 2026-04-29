@@ -8,6 +8,10 @@ const ITERATIONS = 100000;
 const HASH_ALGO = 'SHA-256';
 const KEY_LENGTH = 256;
 
+if (typeof window !== 'undefined' && !window.isSecureContext) {
+  console.warn('⚠️ La Web Crypto API requiere un contexto seguro (HTTPS o localhost). El cifrado local no funcionará.');
+}
+
 /**
  * Encodes a string into a Uint8Array.
  */

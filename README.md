@@ -2,7 +2,7 @@
 
 Una herramienta de auditoría **Offline-First**, moderna y segura para el seguimiento de cumplimiento con el estándar NIST SP 800-171 Rev. 3.
 
-🚀 **Demo en vivo:** [URL Pendiente]
+🚀 **Demo en vivo:** [nist-tracker.seguridades.org](https://nist-tracker.seguridades.org)
 
 ## ✨ Características Principales
 
@@ -40,6 +40,15 @@ Una herramienta de auditoría **Offline-First**, moderna y segura para el seguim
    ```bash
    npm run build
    ```
+
+4. Para generar un paquete ZIP listo para uso 100% offline:
+   ```bash
+   npm run zip
+   ```
+   Esto creará un archivo `nist-tracker-offline.zip`. Debido a restricciones de seguridad de los navegadores modernos (CORS/ES Modules), no se puede abrir el archivo `index.html` directamente haciendo doble clic. Debes usar el script incluido:
+   - Descomprime el ZIP.
+   - Ejecuta `python3 start-offline.py`.
+   - La app se abrirá automáticamente en `http://localhost:8080`.
 
 ## 🔐 Seguridad
 

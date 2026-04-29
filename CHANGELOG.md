@@ -13,12 +13,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 - **Búsqueda:** Buscador global "Spotlight" (Atajo `⌘K`) con búsqueda por ID y contenido.
 - **Editor de Requisitos:** Formulario completo para evaluación de estatus, ODPs, Objetivos y evidencias.
 - **Reportes:** Generación de Dashboard de métricas y lista de Gaps (POA&M) optimizada para impresión en PDF.
+- **Distribución Offline:** Script para generar paquete ZIP (`npm run zip`) con servidor local Python incluido para evitar bloqueos de CORS.
 - **Documentación:** Creación de README, Changelog y Favicon personalizado.
 
 ### 🔧 Corregido
 - Corregida la extracción de títulos y descripciones de controles NIST que estaban fragmentados en el JSON original.
 - Corregido el soporte de modo oscuro en Tailwind v4 forzando la variante por clase.
 - Eliminadas advertencias de consola sobre accesibilidad en formularios de contraseña (`autocomplete` y campos de usuario ocultos).
+- **Seguridad:** Añadida verificación de Contexto Seguro (HTTPS) para evitar errores silenciosos en la Web Crypto API.
 
 ---
 *NIST Tracker v1.0.0 - "Cyber Shield"*

@@ -121,6 +121,11 @@ async function handleImport(event) {
         <p class="text-gray-700 dark:text-gray-300 text-sm mt-1">
           <strong>Tus datos nunca salen de tu navegador.</strong> Esta herramienta opera 100% de manera local. Ningún servidor externo recibe o procesa la información de tu auditoría. Además, los datos almacenados localmente pueden protegerse mediante <strong>Cifrado AES-GCM</strong>.
         </p>
+        <div class="mt-4 pt-4 border-t border-blue-100 dark:border-blue-900/30 flex justify-end">
+          <a href="/nist-tracker-offline.zip" download class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
+            <ArrowDownTrayIcon class="w-4 h-4" /> Descargar App para Uso Offline (ZIP)
+          </a>
+        </div>
       </div>
     </div>
     
